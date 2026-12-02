@@ -1,0 +1,25 @@
+{
+  "card": {
+    "x": 775,
+    "y": 472.25,
+    "width": 310,
+    "height": 260,
+    "bottom": 732.25,
+    "right": 1085
+  },
+  "tray": {
+    "x": 745,
+    "y": 416.25,
+    "width": 370,
+    "height": 332,
+    "bottom": 748.25,
+    "right": 1115
+  },
+  "inset": {
+    "left": 30,
+    "right": 30,
+    "top": 56,
+    "bottom": 16
+  },
+  "transform": "translateX(450px) translateY(72px)"
+}

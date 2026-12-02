@@ -1,0 +1,20 @@
+{
+  "asset": "public/brand/organizations-atlas.png",
+  "source": "Built-in image_gen, original logo-brand sprite atlas and one precise-object-edit cleanup",
+  "generated_at": "2026-12-02",
+  "sha256": "cf3e83700171a6b8aea58fded90909f3a69bce5a867a33cde78b21d1be440a52",
+  "size_bytes": 917542,
+  "dimensions": [
+    1402,
+    1122
+  ],
+  "mode": "RGBA",
+  "layout": {
+    "columns": 5,
+    "rows": 4,
+    "mapping": "Job number 01–20, row-major"
+  },
+  "original_output": "/Users/choiho/.codex/generated_images/01a2326c-d462-78b0-b029-95dc9ae6d116/exec-f42b5695-69b6-4ac4-9a2f-abec9645b3cc.png",
+  "prompt_record": "organization-logo-prompts.md",
+  "note": "Original fictional institution symbols, not real company logos. Source image is copied unchanged; CSS selects a sprite cell without editing pixels."
+}

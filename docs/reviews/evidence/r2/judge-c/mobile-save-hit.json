@@ -1,0 +1,28 @@
+{
+  "hash": "#keep",
+  "button": {
+    "x": 36,
+    "y": 783.125,
+    "width": 148.890625,
+    "height": 49,
+    "top": 783.125,
+    "right": 184.890625,
+    "bottom": 832.125,
+    "left": 36
+  },
+  "nav": {
+    "x": 54.40625,
+    "y": 56,
+    "width": 281.1875,
+    "height": 54,
+    "top": 56,
+    "right": 335.59375,
+    "bottom": 110,
+    "left": 54.40625
+  },
+  "topElement": "<span data-save-label=\"\">관심에서 빼기</span>",
+  "buttonHit": true,
+  "width": 390,
+  "scrollWidth": 390,
+  "saved": "관심에 담았어요"
+}

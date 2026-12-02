@@ -1,0 +1,50 @@
+/*
+ * Green palette proposal for Medisudal.
+ * 500 (#13bd7e) and 600 (#06a96c) come from the supplied Banksalad reference.
+ * All other shades and the numeric scale are our own proposals, not official tokens.
+ * Usage roles belong in semantic.css.
+ */
+:root {
+  --palette-white: #ffffff;
+  --palette-green-50: #eefbf5;
+  --palette-green-100: #d5f6e6;
+  --palette-green-200: #aeeed1;
+  --palette-green-300: #76e0b2;
+  --palette-green-400: #3ed298;
+  --palette-green-500: #13bd7e;
+  --palette-green-600: #06a96c;
+  --palette-green-700: #058556;
+  --palette-green-800: #08694a;
+  --palette-green-900: #09553e;
+  --palette-green-950: #033024;
+
+  /* Green-tinted neutral proposal for Medisudal; not an external brand palette. */
+  --palette-gray-50: #f7f9f8;
+  --palette-gray-100: #eef2f0;
+  --palette-gray-200: #dce3df;
+  --palette-gray-300: #bdc9c2;
+  --palette-gray-400: #919f97;
+  --palette-gray-500: #6f7e75;
+  --palette-gray-600: #56635b;
+  --palette-gray-700: #424e47;
+  --palette-gray-800: #2b352f;
+  --palette-gray-900: #1b231e;
+  --palette-gray-950: #101612;
+
+  /* Medisudal critical palette. */
+  --palette-red-50: #fff1f2;
+  --palette-red-100: #ffe1e5;
+  --palette-red-200: #ffc7ce;
+  --palette-red-300: #ffa0ac;
+  --palette-red-400: #f96b7e;
+  --palette-red-500: #ed4057;
+  --palette-red-600: #d6243e;
+  --palette-red-700: #b51c34;
+  --palette-red-800: #971c31;
+  --palette-red-900: #7e1c2e;
+  --palette-red-950: #460916;
+  --palette-transparent: #00000000;
+  --palette-gray-alpha-50: #1b231e0a;
+  --palette-gray-alpha-100: #1b231e14;
+  --palette-gray-alpha-600: #10161299;
+}

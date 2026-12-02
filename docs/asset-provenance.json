@@ -1,0 +1,44 @@
+[
+  {
+    "source_repository": "medisudal",
+    "source_path": "apps/web/public/brand/imdali-hiring-hero-v03.webp",
+    "destination": "public/brand/imdali-hiring.webp",
+    "sha256": "671c202e05215d5a9c0e5cad6f91ec6a920594455db43983f8f033908dadb097"
+  },
+  {
+    "source_repository": "medisudal",
+    "source_path": "apps/web/public/brand/imdali-writing-hero-v01.webp",
+    "destination": "public/brand/imdali-writing.webp",
+    "sha256": "ae7015143422a779467f8713516f0dd0106cecdea5159fe514f3377c09abaca2"
+  },
+  {
+    "source_repository": "medisudal",
+    "source_path": "packages/design-system/assets/logos/medisudal-logo-horizontal-v02.png",
+    "destination": "public/brand/logo.png",
+    "sha256": "d626544befe3472f063061106f9b09abd7a523d1d7ac033a27378fc2732d1b39"
+  },
+  {
+    "source_repository": "medisudal",
+    "source_path": "packages/design-system/assets/icons/favicon.ico",
+    "destination": "public/favicon.ico",
+    "sha256": "1019bbf65b66b77f77facc2678823cf1695d32584c25df1966ae0d1954cd2db9"
+  },
+  {
+    "source_repository": "medisudal",
+    "source_path": "packages/design-system/src/assets/fonts/PretendardVariable.woff2",
+    "destination": "public/fonts/PretendardVariable.woff2",
+    "sha256": "9599f12fd42fc0bce1cd50b47a0c022e108d7aa64dd0d1bb0ed44f3282d900b4"
+  },
+  {
+    "source_repository": "medisudal",
+    "source_path": "packages/design-system/src/assets/fonts/OFL.txt",
+    "destination": "public/fonts/OFL.txt",
+    "sha256": "82e9c8a4b203261f10ddba1296422d64914ff3d4b7bd8a12896d03f0f088d70a"
+  },
+  {
+    "source_repository": "medisudal",
+    "source_path": "packages/design-system/src/tokens/primitives.css",
+    "destination": "src/brand-tokens.css",
+    "sha256": "05d9e219ae1bad81400e244650a5bff9404b2378e1d7b6a0b946d5de44d0cc49"
+  }
+]

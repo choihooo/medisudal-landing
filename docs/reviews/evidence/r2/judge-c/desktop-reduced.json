@@ -1,0 +1,12 @@
+{
+  "removed": {
+    "reduced": true,
+    "transform": "translateX(8px) translateY(6px)",
+    "saved": "아직 담지 않았어요"
+  },
+  "saved": {
+    "reduced": true,
+    "transform": "translateX(450px) translateY(72px)",
+    "saved": "관심에 담았어요"
+  }
+}

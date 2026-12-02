@@ -1,0 +1,38 @@
+{
+  "name": "medisudal-landing",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@10.28.1",
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 4178 --strictPort",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --host 127.0.0.1 --port 4179 --strictPort",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test tests/*.test.mjs",
+    "lint": "eslint src",
+    "format": "prettier --write src tests index.html package.json tsconfig.json vite.config.ts eslint.config.js",
+    "format:check": "prettier --check src tests index.html package.json tsconfig.json vite.config.ts eslint.config.js"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "eslint": "10.16.0",
+    "prettier": "3.10.1",
+    "typescript": "5.9.3",
+    "typescript-eslint": "8.74.0",
+    "vite": "8.4.0"
+  },
+  "dependencies": {
+    "@medisudal/ui": "file:vendor/medisudal-ui-0.1.0.tgz",
+    "embla-carousel": "8.6.0",
+    "motion": "14.14.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "wheel-gestures": "2.3.0"
+  }
+}
