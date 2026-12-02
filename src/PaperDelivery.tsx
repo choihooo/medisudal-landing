@@ -1,5 +1,4 @@
 import { motion } from "motion/react";
-import { OpportunityCard } from "./OpportunityCard";
 import type { Job } from "./OpportunityCard";
 
 const openWing = "M -12 8 L -110 -110 L 62 -24 L 45 18 Z";
@@ -41,7 +40,7 @@ export function PaperDelivery({
       className="paper-delivery"
       viewBox="0 0 760 460"
       role="img"
-      aria-label={`${job.hospital} 공고가 종이새로 접혀 선택한 기관으로 향하는 장면`}
+      aria-label={`종이 한 장이 새로 접혀 ${job.hospital}으로 향하는 장면`}
     >
       <ellipse cx="456" cy="370" rx="260" ry="25" fill="#dceee5" />
       <circle cx="575" cy="235" r="145" fill="#e3f3ea" />
@@ -175,23 +174,7 @@ export function PaperDelivery({
           }}
           onAnimationComplete={onArrive}
         >
-          <motion.foreignObject
-            className="delivery-paper"
-            x="-100"
-            y="-140"
-            width="200"
-            height="280"
-            initial={{ opacity: 1 }}
-            animate={{ opacity: [1, 1, 0] }}
-            transition={{ duration: 1.1, times: [0, 0.55, 1] }}
-          >
-            <OpportunityCard job={job} saved tabIndex={-1} />
-          </motion.foreignObject>
-          <motion.g
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.35, delay: 0.6 }}
-          >
+          <g>
             <motion.path
               fill="#fbfffc"
               stroke="#7bb79d"
@@ -247,7 +230,7 @@ export function PaperDelivery({
             >
               <BirdBody />
             </motion.g>
-          </motion.g>
+          </g>
         </motion.g>
       )}
     </svg>

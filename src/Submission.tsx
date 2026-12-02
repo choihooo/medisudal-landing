@@ -105,7 +105,7 @@ export function Submission({
       <span className="sr-only" role="status">
         {arrived
           ? "수달이와 시작하기 버튼에서 실제 공고를 살펴보세요."
-          : "공고가 종이새로 접혀 선택한 기관으로 날아가요."}
+          : "종이 한 장이 새로 접혀 선택한 기관으로 날아가요."}
       </span>
     </section>
   );

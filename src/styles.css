@@ -1061,15 +1061,6 @@ button svg {
   overflow: visible;
   font-family: var(--font-family-ui);
 }
-.delivery-paper .job-card-shell {
-  width: 250px;
-  height: 350px;
-  transform: scale(0.8);
-  transform-origin: top left;
-}
-.delivery-paper .opportunity-card {
-  height: 100%;
-}
 @media (max-width: 767px) {
   .closing-workspace {
     grid-template-columns: 1fr;
