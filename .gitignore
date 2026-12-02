@@ -1,4 +1,5 @@
 .DS_Store
+.serena/
 node_modules/
 dist/
 .env
@@ -10,3 +11,4 @@ dist/
 .impeccable/config.local.json
 playwright-report/
 test-results/
+.vercel

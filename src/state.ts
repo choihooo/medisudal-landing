@@ -2,6 +2,7 @@ import type { DocumentValue } from "@medisudal/ui/components/document-editor";
 export const jobs = [
   {
     id: "haneul",
+    eligibility: "임상병리사 면허 소지자",
     number: "01",
     role: "임상병리사",
     hospital: "하늘의료원",
@@ -17,6 +18,7 @@ export const jobs = [
   },
   {
     id: "ongyeol",
+    eligibility: "임상병리사 면허 소지자",
     number: "02",
     role: "임상병리사",
     hospital: "온결검진센터",
@@ -32,6 +34,7 @@ export const jobs = [
   },
   {
     id: "saebom",
+    eligibility: "대학 졸업 예정자 지원 가능",
     number: "03",
     role: "임상병리사",
     hospital: "새봄의료원",
@@ -47,6 +50,7 @@ export const jobs = [
   },
   {
     id: "bada",
+    eligibility: "임상병리사 면허 소지자",
     number: "04",
     role: "임상병리사",
     hospital: "바다의료원",
@@ -62,6 +66,7 @@ export const jobs = [
   },
   {
     id: "naru",
+    eligibility: "임상병리사 면허 소지자",
     number: "05",
     role: "임상병리사",
     hospital: "나루검사센터",
@@ -77,6 +82,7 @@ export const jobs = [
   },
   {
     id: "onbit",
+    eligibility: "임상병리사 면허 소지자",
     number: "06",
     role: "임상병리사",
     hospital: "온빛의료원",
@@ -92,6 +98,7 @@ export const jobs = [
   },
   {
     id: "pureun",
+    eligibility: "임상병리사 면허 소지자",
     number: "07",
     hospital: "푸른숲병원",
     role: "임상병리사",
@@ -107,6 +114,7 @@ export const jobs = [
   },
   {
     id: "daon",
+    eligibility: "대학 졸업 예정자 지원 가능",
     number: "08",
     hospital: "다온종합병원",
     role: "임상병리사",
@@ -122,6 +130,7 @@ export const jobs = [
   },
   {
     id: "haeon",
+    eligibility: "임상병리사 면허 소지자",
     number: "09",
     hospital: "해온병원",
     role: "임상병리사",
@@ -137,6 +146,7 @@ export const jobs = [
   },
   {
     id: "leaf",
+    eligibility: "보건·의료 전공자",
     number: "10",
     hospital: "리프메디컬",
     role: "검진 운영 담당",
@@ -152,6 +162,7 @@ export const jobs = [
   },
   {
     id: "ieum",
+    eligibility: "임상병리사 면허 소지자",
     number: "11",
     hospital: "이음진단랩",
     role: "임상병리사",
@@ -167,6 +178,7 @@ export const jobs = [
   },
   {
     id: "moa",
+    eligibility: "대학 졸업 예정자 지원 가능",
     number: "12",
     hospital: "모아바이오",
     role: "연구 지원",
@@ -182,6 +194,7 @@ export const jobs = [
   },
   {
     id: "lumi",
+    eligibility: "임상병리사 면허 소지자",
     number: "13",
     hospital: "루미랩",
     role: "검사실 운영",
@@ -197,6 +210,7 @@ export const jobs = [
   },
   {
     id: "nuri",
+    eligibility: "임상병리·생명과학 전공자",
     number: "14",
     hospital: "누리진단",
     role: "학술 지원",
@@ -212,6 +226,7 @@ export const jobs = [
   },
   {
     id: "clear",
+    eligibility: "보건·의료·바이오 전공자",
     number: "15",
     hospital: "클리어메드",
     role: "의료기기 학술 지원",
@@ -227,6 +242,7 @@ export const jobs = [
   },
   {
     id: "seum",
+    eligibility: "대학 졸업 예정자 지원 가능",
     number: "16",
     hospital: "세움헬스",
     role: "임상연구 지원",
@@ -242,6 +258,7 @@ export const jobs = [
   },
   {
     id: "raon",
+    eligibility: "임상병리·바이오 전공자",
     number: "17",
     hospital: "라온진단기기",
     role: "진단기기 품질관리",
@@ -257,6 +274,7 @@ export const jobs = [
   },
   {
     id: "aureum",
+    eligibility: "관련 전공·경험자 지원 가능",
     number: "18",
     hospital: "아우름헬스케어",
     role: "검진 서비스 운영",
@@ -272,6 +290,7 @@ export const jobs = [
   },
   {
     id: "onyu",
+    eligibility: "대학 졸업 예정자 지원 가능",
     number: "19",
     hospital: "온유바이오",
     role: "바이오 연구 지원",
@@ -287,6 +306,7 @@ export const jobs = [
   },
   {
     id: "carelink",
+    eligibility: "보건·의료 전공자",
     number: "20",
     hospital: "케어링크",
     role: "고객 교육·학술 지원",
@@ -303,7 +323,7 @@ export const jobs = [
 ] as const;
 export type JobId = (typeof jobs)[number]["id"];
 export type Experience = "lab" | "blood" | "team";
-export type Question = "strength" | "teamwork";
+export type Question = "strength" | "teamwork" | `custom-${number}`;
 export const questions = {
   strength: "직무를 위해 준비한 역량을 소개해 주세요.",
   teamwork: "함께 문제를 해결한 경험을 소개해 주세요.",
@@ -333,6 +353,7 @@ export interface ChatTurn {
   text: string;
 }
 export interface Progress {
+  extraQuestions: { id: Question; title: string }[];
   messages: ChatTurn[];
   documents: Partial<Record<Question, DocumentValue>>;
   saved: boolean;
@@ -340,8 +361,8 @@ export interface Progress {
   question: Question;
   drafts: Partial<Record<Question, string>>;
   candidate: string | null;
-  reviewed: boolean;
-  recorded: boolean;
+  started: boolean;
+  readyQuestion: Question | null;
 }
 export interface State {
   selected: JobId;
@@ -349,12 +370,21 @@ export interface State {
 }
 export type Action =
   | { type: "select"; value: JobId }
-  | { type: "save" | "review" | "record"; value: boolean }
+  | { type: "save"; value: boolean }
   | { type: "experience"; value: Experience }
   | { type: "question"; value: Question }
+  | { type: "question-title"; value: string }
   | { type: "chat"; value: string }
   | { type: "edit"; value: string; document?: DocumentValue }
-  | { type: "generate" | "accept-candidate" | "dismiss-candidate" };
+  | {
+      type:
+        | "generate"
+        | "accept-candidate"
+        | "dismiss-candidate"
+        | "start-writing"
+        | "add-question"
+        | "finish-writing";
+    };
 export const initialState: State = { selected: "saebom", progress: {} };
 export function currentJob(state: State) {
   return jobs.find((job) => job.id === state.selected)!;
@@ -362,6 +392,7 @@ export function currentJob(state: State) {
 export function currentProgress(state: State): Progress {
   return (
     state.progress[state.selected] ?? {
+      extraQuestions: [],
       messages: [],
       documents: {},
       saved: false,
@@ -369,8 +400,8 @@ export function currentProgress(state: State): Progress {
       question: "strength",
       drafts: {},
       candidate: null,
-      reviewed: false,
-      recorded: false,
+      started: false,
+      readyQuestion: null,
     }
   );
 }
@@ -378,13 +409,48 @@ export function currentDraft(state: State): string {
   const p = currentProgress(state);
   return p.drafts[p.question] ?? "";
 }
+export function questionList(
+  progress: Progress,
+): { id: Question; title: string }[] {
+  return [
+    { id: "strength", title: questions.strength },
+    { id: "teamwork", title: questions.teamwork },
+    ...progress.extraQuestions,
+  ];
+}
+export function questionText(
+  progress: Progress,
+  id = progress.question,
+): string {
+  const list = questionList(progress);
+  const index = list.findIndex((question) => question.id === id);
+  return list[index]?.title.trim() || `Q${index + 1}`;
+}
+export function boardStage(p: Progress): "saved" | "writing" | "ready" {
+  if (p.readyQuestion && p.drafts[p.readyQuestion]?.trim()) return "ready";
+  return p.started || Object.values(p.drafts).some((text) => text?.trim())
+    ? "writing"
+    : "saved";
+}
+export type GuideAction = "write" | "generate" | "apply" | "finish";
+export function guidedAction(
+  state: State,
+  view: "browse" | "board" | "write" | "submit",
+): GuideAction | null {
+  const progress = currentProgress(state);
+  if (view === "browse") return null;
+  if (!progress.saved || view === "submit") return null;
+  if (view === "board") return "write";
+  if (progress.candidate !== null) return "apply";
+  return currentDraft(state).trim() ? "finish" : "generate";
+}
 function example(state: State): string {
   const job = currentJob(state);
   const p = currentProgress(state);
   const intro =
-    p.question === "strength"
-      ? `${job.field} 업무를 준비하며, ‘${job.focus}’에 집중했습니다.`
-      : "함께 확인하는 과정에서 더 나은 결과를 만들 수 있다는 것을 배웠습니다.";
+    p.question === "teamwork"
+      ? "함께 확인하는 과정에서 더 나은 결과를 만들 수 있다는 것을 배웠습니다."
+      : `${job.field} 업무를 준비하며, ‘${job.focus}’에 집중했습니다.`;
   return `${intro}\n\n${experiences[p.experience].draft}\n\n${job.hospital}에서도 배운 절차를 성실히 익히고, 모르는 점은 확인하며 맡은 역할을 해내겠습니다.`;
 }
 export function transition(state: State, action: Action): State {
@@ -394,21 +460,52 @@ export function transition(state: State, action: Action): State {
   switch (action.type) {
     case "save":
       p.saved = action.value;
-      if (!p.saved) p.recorded = false;
+      if (!p.saved) p.readyQuestion = null;
+      break;
+    case "start-writing":
+      if (p.saved) p.started = true;
+      break;
+    case "finish-writing":
+      if (p.saved && currentDraft(state).trim() && p.candidate === null)
+        p.readyQuestion = p.question;
       break;
     case "experience":
       p.experience = action.value;
       p.candidate = null;
       break;
     case "question":
+      if (!questionList(p).some((question) => question.id === action.value))
+        return state;
       p.question = action.value;
       p.candidate = null;
-      p.reviewed = false;
       break;
+    case "add-question": {
+      const id: Question = `custom-${p.extraQuestions.length + 1}`;
+      p.extraQuestions = [...p.extraQuestions, { id, title: "" }];
+      p.question = id;
+      p.candidate = null;
+      break;
+    }
+    case "question-title": {
+      const question = p.extraQuestions.find((item) => item.id === p.question);
+      if (!question || question.title === action.value) return state;
+      p.extraQuestions = p.extraQuestions.map((item) =>
+        item.id === p.question
+          ? { ...item, title: action.value.slice(0, 200) }
+          : item,
+      );
+      p.candidate = null;
+      if (p.readyQuestion === p.question) p.readyQuestion = null;
+      break;
+    }
     case "edit":
+      if (
+        p.readyQuestion === p.question &&
+        action.value !== currentDraft(state)
+      )
+        p.readyQuestion = null;
       p.documents = { ...p.documents, [p.question]: action.document };
       p.drafts = { ...p.drafts, [p.question]: action.value };
-      p.reviewed = false;
       p.candidate = null;
       break;
     case "generate": {
@@ -433,7 +530,7 @@ export function transition(state: State, action: Action): State {
         { role: "user", text: input },
         {
           role: "assistant",
-          text: "적어준 경험을 넣은 문장 예시예요. 사실과 표현을 확인한 뒤 적용해 주세요.",
+          text: "적어준 경험으로 초안을 준비했어요. 읽어보고 문서에 적용해 주세요.",
         },
       ];
       break;
@@ -445,19 +542,12 @@ export function transition(state: State, action: Action): State {
           drafts: { ...p.drafts, [p.question]: p.candidate },
           documents: { ...p.documents, [p.question]: undefined },
           candidate: null,
-          reviewed: false,
+          readyQuestion:
+            p.readyQuestion === p.question ? null : p.readyQuestion,
         };
       break;
     case "dismiss-candidate":
       p.candidate = null;
-      break;
-    case "review":
-      p.reviewed = action.value && Boolean(currentDraft(state).trim());
-      break;
-    case "record":
-      p.recorded = action.value
-        ? p.saved && p.reviewed && Boolean(currentDraft(state).trim())
-        : false;
       break;
   }
   return { ...state, progress: { ...state.progress, [state.selected]: p } };
@@ -471,21 +561,21 @@ export function summaryText(state: State): string {
     "가상 공고와 준비된 AI 작성 예시를 사용한 체험 결과입니다.",
     "실제 지원서가 전송되지 않았습니다. 계정·서버에 저장한 기록이 아닙니다.",
     "",
-    `공고 파일: MD-${job.number} · ${job.hospital} ${job.department}`,
+    `공고: MD-${job.number} · ${job.hospital} ${job.department}`,
     `직무: ${job.role} · ${job.field}`,
     `지역·경력: ${job.region} · ${job.career}`,
     `내 공고: ${p.saved ? "담음" : "아직 담지 않음"}`,
-    `지원 상태: ${p.recorded ? "지원 완료로 기록 (체험)" : "지원 전"}`,
+    `지원 상태: ${boardStage(p) === "ready" ? "제출 준비 · 아직 제출하지 않음" : "작성 중 · 아직 제출하지 않음"}`,
     `선택한 경험 예시: ${experiences[p.experience].title}`,
     "",
-    ...Object.entries(p.drafts).flatMap(([question, draft]) => [
-      `문항 (예시): ${questions[question as Question]}`,
-      draft ?? "",
-      "",
-    ]),
+    ...questionList(p).flatMap(({ id }) =>
+      p.drafts[id] === undefined
+        ? []
+        : [`문항: ${questionText(p, id)}`, p.drafts[id] ?? "", ""],
+    ),
     "다음에 할 일",
     "1. 실제 공고의 자격·문항·마감과 지원 주소를 확인하기",
     "2. 예시 문장을 실제 본인의 경험으로 바꾸고 최종 확인하기",
-    "3. 원래 채용 사이트에서 제출한 뒤 내 공고에 상태를 직접 기록하기",
+    "3. 실제 기관 채용 사이트에서 지원서 제출하기",
   ].join("\n");
 }

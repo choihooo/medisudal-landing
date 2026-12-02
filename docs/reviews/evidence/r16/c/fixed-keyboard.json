@@ -1,0 +1,175 @@
+{
+  "checkedAt": "2026-12-02T17:14:09.623Z",
+  "review": "R16 C narrow fix regression",
+  "environment": {
+    "url": "http://localhost:4179/",
+    "viewport": {
+      "width": 390,
+      "height": 843
+    },
+    "dpr": 1,
+    "reducedMotion": true,
+    "scripts": [
+      "./assets/index-CxnKtUHX.js"
+    ],
+    "styles": [
+      "./assets/index-G9bYU06l.css"
+    ]
+  },
+  "evidence": [
+    {
+      "stage": "chat-before-pageup",
+      "focus": {
+        "tag": "DIV",
+        "role": "region",
+        "label": "대화와 초안 읽기",
+        "text": "검체 확인 경험으로 첫 문장을 만들어볼까요?검사실 실습에서 확인 절차를 익혔어요.이 경험으로 초안을 준비했어요. 읽어보고 문서에 적용해 보세요.수정안 미리보기현재 문항현재 작성본작",
+        "class": "mds-chat-thread driver-allowed-element",
+        "tabIndex": 0
+      },
+      "read": {
+        "label": "대화와 초안 읽기",
+        "tag": "DIV",
+        "tabIndex": 0,
+        "class": "mds-chat-thread driver-allowed-element",
+        "scrollTop": 208,
+        "scrollHeight": 657,
+        "clientHeight": 449,
+        "rect": {
+          "x": 17,
+          "y": 201.59375,
+          "width": 356,
+          "height": 449.40625
+        },
+        "text": "검체 확인 경험으로 첫 문장을 만들어볼까요?\n검사실 실습에서 확인 절차를 익혔어요.\n이 경험으로 초안을 준비했어요. 읽어보고 문서에 적용해 보세요.\n수정안 미리보기\n현재 문항\n현재 작성본\n\n작성된 내용이 없습니다.\n\n제안된 내용\n\n임상검사 업무를 준비하며, ‘검체와 의뢰 정보를 정확히 확인하는 태도’에 집중했습니다.\n\n검사실 실습에서 검체와 의뢰 정보를 대조하는 절차를 익혔습니다. 작은 확인 하나가 검사 과정의 신뢰로 이어진다는 것을 배웠습니다. 확인이 필요한 내용은 담당자에게 질문하고, 팀원과 확인 항목을 맞춰 보며 정확하게 기록하는 습관을 들였습니다.\n\n새봄의료원에서도 배운 절차를 성실히 익히고, 모르는 점은 확인하며 맡은 역할을 해내겠습니다."
+      },
+      "tab": {
+        "hasFocus": true,
+        "visibility": "visible"
+      }
+    },
+    {
+      "stage": "chat-after-pageup",
+      "focus": {
+        "tag": "DIV",
+        "role": "region",
+        "label": "대화와 초안 읽기",
+        "text": "검체 확인 경험으로 첫 문장을 만들어볼까요?검사실 실습에서 확인 절차를 익혔어요.이 경험으로 초안을 준비했어요. 읽어보고 문서에 적용해 보세요.수정안 미리보기현재 문항현재 작성본작",
+        "class": "mds-chat-thread driver-allowed-element",
+        "tabIndex": 0
+      },
+      "read": {
+        "label": "대화와 초안 읽기",
+        "tag": "DIV",
+        "tabIndex": 0,
+        "class": "mds-chat-thread driver-allowed-element",
+        "scrollTop": 0,
+        "scrollHeight": 657,
+        "clientHeight": 449,
+        "rect": {
+          "x": 17,
+          "y": 201.59375,
+          "width": 356,
+          "height": 449.40625
+        },
+        "text": "검체 확인 경험으로 첫 문장을 만들어볼까요?\n검사실 실습에서 확인 절차를 익혔어요.\n이 경험으로 초안을 준비했어요. 읽어보고 문서에 적용해 보세요.\n수정안 미리보기\n현재 문항\n현재 작성본\n\n작성된 내용이 없습니다.\n\n제안된 내용\n\n임상검사 업무를 준비하며, ‘검체와 의뢰 정보를 정확히 확인하는 태도’에 집중했습니다.\n\n검사실 실습에서 검체와 의뢰 정보를 대조하는 절차를 익혔습니다. 작은 확인 하나가 검사 과정의 신뢰로 이어진다는 것을 배웠습니다. 확인이 필요한 내용은 담당자에게 질문하고, 팀원과 확인 항목을 맞춰 보며 정확하게 기록하는 습관을 들였습니다.\n\n새봄의료원에서도 배운 절차를 성실히 익히고, 모르는 점은 확인하며 맡은 역할을 해내겠습니다."
+      }
+    },
+    {
+      "stage": "chat-after-pagedown",
+      "focus": {
+        "tag": "DIV",
+        "role": "region",
+        "label": "대화와 초안 읽기",
+        "text": "검체 확인 경험으로 첫 문장을 만들어볼까요?검사실 실습에서 확인 절차를 익혔어요.이 경험으로 초안을 준비했어요. 읽어보고 문서에 적용해 보세요.수정안 미리보기현재 문항현재 작성본작",
+        "class": "mds-chat-thread driver-allowed-element",
+        "tabIndex": 0
+      },
+      "read": {
+        "label": "대화와 초안 읽기",
+        "tag": "DIV",
+        "tabIndex": 0,
+        "class": "mds-chat-thread driver-allowed-element",
+        "scrollTop": 208,
+        "scrollHeight": 657,
+        "clientHeight": 449,
+        "rect": {
+          "x": 17,
+          "y": 201.59375,
+          "width": 356,
+          "height": 449.40625
+        },
+        "text": "검체 확인 경험으로 첫 문장을 만들어볼까요?\n검사실 실습에서 확인 절차를 익혔어요.\n이 경험으로 초안을 준비했어요. 읽어보고 문서에 적용해 보세요.\n수정안 미리보기\n현재 문항\n현재 작성본\n\n작성된 내용이 없습니다.\n\n제안된 내용\n\n임상검사 업무를 준비하며, ‘검체와 의뢰 정보를 정확히 확인하는 태도’에 집중했습니다.\n\n검사실 실습에서 검체와 의뢰 정보를 대조하는 절차를 익혔습니다. 작은 확인 하나가 검사 과정의 신뢰로 이어진다는 것을 배웠습니다. 확인이 필요한 내용은 담당자에게 질문하고, 팀원과 확인 항목을 맞춰 보며 정확하게 기록하는 습관을 들였습니다.\n\n새봄의료원에서도 배운 절차를 성실히 익히고, 모르는 점은 확인하며 맡은 역할을 해내겠습니다."
+      }
+    },
+    {
+      "stage": "applied-initial",
+      "focus": {
+        "tag": "DIV",
+        "role": "region",
+        "label": "작성본 읽기",
+        "text": "Q1Q2직무를 위해 준비한 역량을 소개해 주세요.AI에게 요청임상검사 업무를 준비하며, ‘검체와 의뢰 정보를 정확히 확인하는 태도’에 집중했습니다.﻿검사실 실습에서 검체와 의뢰 정",
+        "class": "document-scroll driver-allowed-element",
+        "tabIndex": 0
+      },
+      "documentText": "임상검사 업무를 준비하며, ‘검체와 의뢰 정보를 정확히 확인하는 태도’에 집중했습니다.\n﻿\n\n검사실 실습에서 검체와 의뢰 정보를 대조하는 절차를 익혔습니다. 작은 확인 하나가 검사 과정의 신뢰로 이어진다는 것을 배웠습니다. 확인이 필요한 내용은 담당자에게 질문하고, 팀원과 확인 항목을 맞춰 보며 정확하게 기록하는 습관을 들였습니다.\n﻿\n\n새봄의료원에서도 배운 절차를 성실히 익히고, 모르는 점은 확인하며 맡은 역할을 해내겠습니다.",
+      "readonly": {
+        "contenteditable": "false",
+        "isContentEditable": false,
+        "ariaReadonly": "true"
+      }
+    },
+    {
+      "stage": "document-tab",
+      "focus": {
+        "tag": "BUTTON",
+        "role": null,
+        "label": null,
+        "text": "작성 완료",
+        "class": "mds-button driver-active-element",
+        "tabIndex": 0
+      }
+    },
+    {
+      "stage": "document-shift-tab",
+      "focus": {
+        "tag": "DIV",
+        "role": "region",
+        "label": "작성본 읽기",
+        "text": "Q1Q2직무를 위해 준비한 역량을 소개해 주세요.AI에게 요청임상검사 업무를 준비하며, ‘검체와 의뢰 정보를 정확히 확인하는 태도’에 집중했습니다.﻿검사실 실습에서 검체와 의뢰 정",
+        "class": "document-scroll driver-allowed-element",
+        "tabIndex": 0
+      }
+    },
+    {
+      "stage": "document-direct-click-and-type",
+      "coordinate": {
+        "x": 108,
+        "y": 233.59375
+      },
+      "typed": "R16_FIXED_READ_ONLY_TEST",
+      "focusAfterClick": {
+        "tag": "DIV",
+        "role": "region",
+        "label": "작성본 읽기",
+        "text": "Q1Q2직무를 위해 준비한 역량을 소개해 주세요.AI에게 요청임상검사 업무를 준비하며, ‘검체와 의뢰 정보를 정확히 확인하는 태도’에 집중했습니다.﻿검사실 실습에서 검체와 의뢰 정",
+        "class": "document-scroll driver-allowed-element",
+        "tabIndex": 0
+      },
+      "focusAfterTyping": {
+        "tag": "DIV",
+        "role": "region",
+        "label": "작성본 읽기",
+        "text": "Q1Q2직무를 위해 준비한 역량을 소개해 주세요.AI에게 요청임상검사 업무를 준비하며, ‘검체와 의뢰 정보를 정확히 확인하는 태도’에 집중했습니다.﻿검사실 실습에서 검체와 의뢰 정",
+        "class": "document-scroll driver-allowed-element",
+        "tabIndex": 0
+      },
+      "documentUnchanged": true
+    }
+  ],
+  "snapshots": {
+    "chat": "# note: interactive (clickable / focusable) elements only.\n- title: \"메디수달 — 공고 카드에서 첫 지원까지\" [url=http://localhost:4179/]\n- main:\n  - region \"새봄의료원 자소서 만들기\" [ref=e12]:\n    - text: \"새봄의료원 임상병리사\"\n    - navigation \"작성 공간\" [ref=e13]:\n      - button \"임달이와 대화\" [ref=e14]\n      - button \"작성본\" [ref=e15]\n    - complementary \"임달이와 자소서 준비\":\n      - text: \"임달이와 준비하기 임상검사 · 검체와 의뢰 정보를 정확히 확인하는 태도\"\n      - tablist \"대화 방식\":\n        - tab \"채팅\" [ref=e16] [selected]\n      - tabpanel \"채팅\":\n        - region \"대화와 초안 읽기\" [ref=e17] [scrollable] [focused]:\n          - log \"준비 대화\": \"검체 확인 경험으로 첫 문장을 만들어볼까요?검사실 실습에서 확인 절차를 익혔어요.이 경험으로 초안을 준비했어요. 읽어보고 문서에 적용해 보세요.\"\n          - region \"수정안 미리보기\" [ref=e24]: \"수정안 미리보기 현재 문항 현재 작성본 작성된 내용이 없습니다.제안된 내용 임상검사 업무를 준비하며, ‘검체와 의뢰 정보를 정확히 확인하는 태도’에 집중했습니다.\\n\\n검사실 실습에서 검체와 의뢰 정보를 대조하는 절차를 익혔습니다. 작은 확인 하나가 검사 과정의 신뢰로 이어진다는 것을 배웠습니다. 확인이 필요한 내용은 담당자에게 질문하고, 팀원과 확인 항목을 맞춰 보며 정확하게 기록하는 습관을 들였습니다.\\n\\n새봄의료원에서도 배운 절차를 성실히 익히고, 모르는 점은 확인하며 맡은 역할을 해내겠습니다.\"\n        - button \"문서에 적용\" [ref=e25]\n    - status: \"초안을 확인하고 문서에 적용해요.\"\n- dialog \"초안을 읽고 문서에 담아요\"",
+    "document": "# note: interactive (clickable / focusable) elements only.\n- title: \"메디수달 — 공고 카드에서 첫 지원까지\" [url=http://localhost:4179/]\n- main:\n  - region \"새봄의료원 자소서 만들기\" [ref=e12]:\n    - text: \"새봄의료원 임상병리사\"\n    - navigation \"작성 공간\" [ref=e13]:\n      - button \"임달이와 대화\" [ref=e14]\n      - button \"작성본 237자\" [ref=e15]\n    - region \"작성본 읽기\" [ref=e26] [scrollable] [focused]:\n      - tablist \"자소서 문항\":\n        - tab \"Q1\" [ref=e27] [selected]\n        - tab \"Q2\" [ref=e28]\n      - tabpanel \"Q1\":\n        - button \"문항 추가\" [ref=e29]\n        - heading \"직무를 위해 준비한 역량을 소개해 주세요.\" [level=1]\n        - toolbar \"문서 서식\":\n          - button \"굵게\" [ref=e30]\n          - button \"기울임\" [ref=e31]\n          - button \"밑줄\" [ref=e32]\n          - button \"소제목\" [ref=e33]\n          - button \"실행 취소\" [ref=e34]\n          - button \"다시 실행\" [ref=e35]\n          - button \"AI에게 요청\" [ref=e36]\n        - textbox \"자기소개서 작성본\" [ref=e37]\n        - text: \"237 자 새로고침하면 초기화돼요.\"\n    - button \"작성 완료\" [ref=e38]\n    - status: \"문서에 담았어요. 작성본을 확인해 주세요.\"\n- dialog \"작성본을 읽고 완료해요\""
+  },
+  "externalLinkClicked": false
+}

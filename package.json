@@ -29,6 +29,7 @@
   },
   "dependencies": {
     "@medisudal/ui": "file:vendor/medisudal-ui-0.1.0.tgz",
+    "driver.js": "1.14.0",
     "embla-carousel": "8.6.0",
     "motion": "14.14.0",
     "react": "19.3.1",

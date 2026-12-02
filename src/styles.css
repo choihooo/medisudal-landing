@@ -10,7 +10,56 @@ body,
 body {
   font-family: var(--font-family-ui);
   color: var(--fg-neutral);
-  background: var(--palette-green-50);
+  background: #f3f9f5;
+}
+.aurora-background {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 8% 12%, #e8f6eb 0%, transparent 48%),
+    radial-gradient(ellipse at 95% 82%, #e6edf9 0%, transparent 52%),
+    linear-gradient(145deg, #f8fbf7 10%, #eef8f4 55%, #f1f7fb 100%);
+}
+.aurora-light {
+  position: absolute;
+  inset: 0;
+}
+.aurora-ribbon {
+  position: absolute;
+  width: 140vmax;
+  height: 90vmax;
+  border-radius: 50%;
+  background: linear-gradient(
+    100deg,
+    #b9e8b5 5%,
+    #81d8b4 28%,
+    #96d7d2 51%,
+    #c0c6ec 72%,
+    #e0d2ee 94%
+  );
+  mask-image: radial-gradient(
+    ellipse at center,
+    transparent 35%,
+    #00000008 43%,
+    #00000075 49%,
+    #000000b3 53%,
+    #00000038 59%,
+    transparent 66%
+  );
+  transform-origin: 50% 50%;
+}
+.aurora-ribbon-primary {
+  left: -24vmax;
+  top: -47vmax;
+}
+.aurora-ribbon-secondary {
+  right: -38vmax;
+  bottom: -66vmax;
+  opacity: 0.62;
+  background: linear-gradient(100deg, #d4edbf, #98dbd0 45%, #c6cef0 82%);
 }
 button,
 input,
@@ -20,9 +69,45 @@ textarea {
 button {
   touch-action: manipulation;
 }
+.driver-popover.next-action-hint {
+  min-width: 0;
+  max-width: min(280px, calc(100vw - 32px));
+  border: 1px solid var(--stroke-neutral-weak);
+  border-radius: 14px;
+  background: var(--bg-layer-default);
+  color: var(--fg-brand);
+  padding: 13px 18px;
+  font-family: var(--font-family-ui);
+  box-shadow: 0 8px 28px #163c3120;
+}
+.next-action-hint .driver-popover-title {
+  font-size: 14px;
+  font-weight: 650;
+  line-height: 1.5;
+  word-break: keep-all;
+}
+.driver-active-element,
+.driver-active-element:focus-visible {
+  outline: 2px solid var(--fg-brand);
+  outline-offset: -2px;
+  --driver-raised-highlight-color: var(--fg-brand);
+  --driver-raised-highlight-background: transparent;
+}
 :focus-visible {
   outline: var(--focus-ring-width) solid var(--stroke-focus-ring);
   outline-offset: var(--focus-ring-offset);
+}
+::selection {
+  color: var(--palette-green-950);
+  background: var(--palette-green-200);
+}
+textarea,
+[contenteditable] {
+  caret-color: var(--fg-brand);
+}
+* {
+  scrollbar-color: var(--palette-gray-300) transparent;
+  scrollbar-width: thin;
 }
 p,
 h1,
@@ -39,958 +124,851 @@ button svg {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 36px 28px;
-  background: radial-gradient(
-    ellipse at 50% 30%,
-    var(--palette-white) 0%,
-    var(--palette-green-50) 68%
-  );
+  padding: 32px;
 }
-.shelf-room {
+.scene {
   width: 100%;
   display: flex;
-  align-items: center;
+  justify-content: center;
+  min-width: 0;
+}
+.job-browser {
+  display: flex;
   flex-direction: column;
-  text-align: center;
-  padding: 10px 0 18px;
-  overflow: visible;
-}
-.shelf-brand {
-  width: 101px;
-  height: auto;
-  margin-bottom: 32px;
-}
-.shelf-kicker {
-  font-size: 12px;
-  color: var(--fg-neutral-muted);
-  letter-spacing: 0.03em;
-  margin-bottom: 13px;
-}
-.shelf-room h1 {
-  font-size: clamp(34px, 4vw, 56px);
-  letter-spacing: -0.055em;
-  font-weight: 700;
-  line-height: 1.2;
-  color: var(--fg-neutral);
-}
-.small-break {
-  display: none;
-}
-.book-shelf {
-  width: 100vw;
-  margin: 27px 0 0;
-  position: relative;
-}
-.shelf-viewport {
-  overflow: visible;
-  height: 362px;
+  align-items: center;
   width: 100%;
+  padding: 10px 0;
+  text-align: center;
 }
-.shelf-track {
+.brand-logo {
+  width: 100px;
+  height: auto;
+  margin-bottom: 30px;
+}
+.job-browser h1 {
+  font-size: clamp(34px, 4vw, 52px);
+  font-weight: 750;
+  line-height: 1.24;
+  letter-spacing: -0.035em;
+}
+.job-browser h1 em {
+  font-style: normal;
+  color: var(--fg-brand);
+}
+.browse-description {
+  margin-top: 16px;
+  font-size: 14px;
+  color: var(--fg-neutral-muted);
+}
+.card-carousel {
+  --card-width: 280px;
+  --card-fan-gap: 64px;
+  width: 100vw;
+  margin-top: 45px;
+}
+.card-viewport {
+  width: 100%;
+  overflow: visible;
+  height: 414px;
+}
+.card-track {
   display: flex;
   height: 100%;
   align-items: center;
   touch-action: pan-y pinch-zoom;
 }
-.shelf-slide {
-  flex: 0 0 135px;
+.browser-slide {
+  flex: 0 0 156px;
   min-width: 0;
-  height: 284px;
+  height: 336px;
   position: relative;
   perspective: 1100px;
 }
-.job-book {
-  position: absolute;
-  width: 222px;
-  height: 284px;
+.browser-card,
+.job-card-shell {
+  height: 100%;
+}
+.browser-card {
+  width: var(--card-width);
+  position: relative;
   left: 50%;
-  margin-left: -111px;
-  border: 0;
-  padding: 0;
-  background: transparent;
+  margin-left: calc(var(--card-width) / -2);
   transform-style: preserve-3d;
-  cursor: pointer;
-  touch-action: pan-y pinch-zoom;
-  color: var(--palette-green-950);
 }
-.job-book:active {
-  cursor: grabbing;
+.browser-card .opportunity-card {
+  height: 100%;
 }
-.book-cover {
-  position: absolute;
-  inset: 0;
-  background: var(--cover-color);
-  border-radius: 8px 18px 18px 8px;
-  box-shadow:
-    inset 4px 0 5px #08694a15,
-    12px 18px 24px #03302414;
-  padding: 22px 19px 15px 25px;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  text-align: left;
-  transform: translateZ(15px);
-  backface-visibility: hidden;
-  border: 1px solid #08694a12;
-  overflow: hidden;
-}
-.book-cover::before {
+.browser-card::before {
   content: "";
   position: absolute;
-  width: 1px;
-  left: 10px;
-  top: 10px;
-  bottom: 10px;
-  border-left: 1px dashed #05855640;
+  inset: 3px;
+  border-radius: var(--radius-card);
+  background: var(--palette-gray-200);
+  transform: translateZ(-7px);
+  pointer-events: none;
 }
-.cover-corner {
+.job-card-shell {
+  position: relative;
+  min-width: 0;
+  text-align: left;
+}
+/* The public JobCard has an image URL slot, but no ReactNode logo slot.
+   Show the unchanged 5×4 atlas in that existing branding region. */
+.opportunity-card .mds-job-card__logo > span {
+  visibility: hidden;
+}
+.opportunity-card .mds-job-card__logo::before {
+  content: "";
   position: absolute;
-  right: 18px;
-  top: 0;
-  min-width: 23px;
-  height: 29px;
-  background: var(--palette-green-700);
-  color: white;
-  font-size: 10px;
-  border-radius: 0 0 4px 4px;
+  width: 112px;
+  height: 112px;
+  background: url("/brand/organizations-atlas.png") var(--organization-x)
+    var(--organization-y) / 500% 400%;
+  pointer-events: none;
+}
+.browse-footer {
+  min-height: 58px;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  gap: 10px;
+}
+.workspace {
+  width: min(1120px, 100%);
+  min-width: 0;
+}
+.workspace-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding-bottom: 32px;
+}
+.workspace-heading h1 {
+  font-size: 29px;
+  line-height: 1.3;
+  letter-spacing: -0.03em;
+}
+.workspace-heading p {
+  margin-top: 10px;
+  font-size: 14px;
+  color: var(--fg-neutral-muted);
+}
+.kanban-board {
   display: grid;
-  place-items: center;
-  font-weight: 600;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  align-items: stretch;
 }
-.cover-overline {
-  font-size: 10px;
-  color: var(--palette-green-800);
-  margin-bottom: 12px;
-  opacity: 0.8;
+.kanban-column {
+  min-width: 0;
+  border-radius: 16px;
+  background: var(--palette-gray-100);
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
 }
-.cover-title {
-  display: block;
-  font-size: 25px;
-  line-height: 1.2;
-  font-weight: 750;
-  letter-spacing: -0.055em;
-  margin-right: -4px;
+.column-ready {
+  background: var(--palette-green-100);
 }
-.cover-role {
+.column-heading {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 18px;
+  font-size: 14px;
+}
+.column-heading h2 {
+  font-size: 15px;
+  font-weight: 650;
+}
+.column-heading > span {
   font-size: 12px;
-  color: var(--palette-green-800);
-  margin-top: 6px;
+  margin-left: auto;
+  color: var(--fg-neutral-muted);
+  font-variant-numeric: tabular-nums;
 }
-.organization-sticker {
-  width: 136px;
-  height: 124px;
-  border-radius: 48% 48% 42% 45%;
-  border: 4px solid white;
-  box-shadow: 2px 4px 0 #08694a10;
-  background: white;
-  overflow: hidden;
-  align-self: center;
-  transform: rotate(3deg);
-  margin-top: 17px;
+.column-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-height: 390px;
+  max-height: min(590px, calc(100dvh - 240px));
+  overflow-y: auto;
+  padding: 2px 3px 5px;
+}
+.kanban-entry {
+  flex: 0 0 auto;
+  min-width: 0;
+}
+.kanban-entry.is-landing {
+  visibility: hidden;
+}
+.kanban-card {
+  height: 336px;
+}
+.kanban-action {
+  margin-top: 10px;
+}
+.column-empty {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  text-align: center;
+  color: var(--fg-neutral-muted);
+  padding: 24px 8px;
+}
+.column-empty svg {
+  color: var(--palette-gray-400);
+}
+.column-empty p {
+  font-size: 13px;
+  line-height: 1.5;
+}
+.workspace-note {
+  color: var(--fg-neutral-muted);
+  font-size: 12px;
+  line-height: 1.6;
+  padding-top: 18px;
+  text-align: center;
+  min-height: 38px;
+}
+.flying-card {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 50;
+  pointer-events: none;
+  transform-origin: center;
+  filter: drop-shadow(0 20px 20px rgb(15 54 40 / 16%));
 }
 .organization-logo {
   display: block;
-  flex: none;
   width: 100%;
   height: 100%;
   background-image: url("/brand/organizations-atlas.png");
   background-size: 500% 400%;
-  background-repeat: no-repeat;
-  pointer-events: none;
 }
-.cover-bottom {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 14px;
-  width: 100%;
-  margin-top: auto;
-  font-size: 10px;
+.mini-logo {
+  width: 42px;
+  height: 42px;
+  flex: 0 0 auto;
 }
-.cover-flower {
-  font-size: 24px;
-  line-height: 1;
-  color: var(--palette-green-700);
-  transform: rotate(15deg);
-}
-.book-spine {
-  position: absolute;
-  left: -15px;
-  top: 0;
-  width: 30px;
-  height: 100%;
-  transform: rotateY(-90deg);
-  transform-origin: center;
-  background: var(--cover-color);
-  border: 1px solid #08694a20;
-  border-radius: 8px 4px 4px 8px;
-  box-shadow: inset -5px 0 4px #08694a16;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 18px 4px;
-  writing-mode: vertical-rl;
-  font-size: 10px;
-}
-.book-spine strong {
-  font-size: 13px;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-}
-.book-pages {
-  position: absolute;
-  right: -12px;
-  top: 6px;
-  width: 26px;
-  height: calc(100% - 12px);
-  transform: rotateY(90deg);
-  background: repeating-linear-gradient(90deg, #fefefb 0 3px, #dce3df 3px 4px);
-  border-radius: 3px;
-}
-.shelf-hint {
-  font-size: 11px;
-  color: var(--fg-neutral-muted);
-  margin-top: 15px;
-}
-.book-loading {
-  min-height: 300px;
-  display: grid;
-  place-items: center;
-  font-size: 15px;
-  color: var(--fg-neutral-muted);
-}
-.open-book {
-  position: relative;
+.letter-workspace {
   display: flex;
   flex-direction: column;
-  width: min(1180px, calc(100vw - 92px));
-  height: min(790px, calc(100dvh - 84px));
-  min-height: 480px;
-  background: var(--bg-layer-default);
-  border: 1px solid var(--palette-green-200);
-  border-radius: 14px 21px 21px 14px;
-  box-shadow:
-    0 24px 80px #03302413,
-    0 8px 0 -1px var(--palette-green-100),
-    0 9px 0 var(--palette-green-300),
-    0 14px 0 -1px #fff,
-    0 15px 0 var(--palette-green-200);
-  padding: 0 0 0 14px;
+  height: min(790px, calc(100dvh - 64px));
+  min-height: 430px;
 }
-.book-binding {
-  position: absolute;
-  left: 0;
-  top: 0;
-  bottom: 0;
-  width: 15px;
-  border-radius: 13px 0 0 13px;
-  background: var(--palette-green-200);
-  border-right: 1px solid var(--palette-green-300);
-}
-.book-binding::after {
-  content: "";
-  position: absolute;
-  left: 7px;
-  top: 15px;
-  bottom: 15px;
-  border-left: 1px dashed var(--palette-green-500);
-  opacity: 0.5;
-}
-.book-topline {
+.letter-heading {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  flex: none;
-  min-height: 66px;
-  padding: 10px 18px 10px 28px;
-  border-bottom: 1px solid var(--stroke-neutral-weak);
-  gap: 16px;
+  gap: 24px;
+  flex: 0 0 auto;
+  margin-bottom: 20px;
 }
-.book-identity {
+.current-organization {
   display: flex;
-  gap: 13px;
+  gap: 12px;
   align-items: center;
   min-width: 0;
 }
-.book-organization-logo {
-  width: 38px;
-  height: 38px;
-  flex: none;
-}
-.book-identity > strong {
-  font-size: 17px;
-  letter-spacing: -0.03em;
-  font-weight: 650;
-}
-.book-id {
-  display: grid;
-  place-items: center;
-  width: 24px;
-  height: 29px;
-  background: var(--palette-green-100);
-  color: var(--fg-brand);
-  font-size: 10px;
-  border-radius: 0 0 4px 4px;
-}
-.book-tabs {
-  display: flex;
-  flex-direction: column;
-  gap: 9px;
-  position: absolute;
-  top: 95px;
-  right: -48px;
-  width: 48px;
-  z-index: 5;
-}
-.book-tabs .mds-button {
-  writing-mode: vertical-rl;
-  width: 48px;
-  min-height: 104px;
-  border-radius: 0 var(--radius-control) var(--radius-control) 0;
-}
-.book-tabs .mds-button-content {
-  flex-direction: column;
-}
-.book-tabs .mds-button-label {
-  letter-spacing: 0.15em;
-}
-.book-tabs .chat-page-tab {
-  display: none;
-}
-.book-spread {
-  display: grid;
-  grid-template-columns: minmax(0, 1.12fr) minmax(360px, 1fr);
-  flex: 1;
-  min-height: 0;
-}
-.left-page {
-  display: flex;
-  flex-direction: column;
-  min-height: 0;
-  min-width: 0;
-  position: relative;
-  background: linear-gradient(
-    90deg,
-    var(--palette-white) 97%,
-    var(--palette-gray-50)
-  );
-}
-.page-scroll {
-  overflow: auto;
-  min-height: 0;
-  flex: 1;
-  overscroll-behavior: contain;
-  padding: 27px 32px 18px;
-  scrollbar-width: thin;
-  scrollbar-color: var(--palette-gray-200) transparent;
-}
-.page-eyebrow {
+.current-organization strong,
+.ready-document-heading strong {
   display: block;
-  font-size: 11px;
-  font-weight: 550;
-  color: var(--fg-neutral-muted);
-  margin-bottom: 12px;
+  font-size: 16px;
+  line-height: 1.4;
 }
-.job-page h2,
-.application-page h2,
-.completed-page h2 {
-  font-size: 34px;
-  line-height: 1.25;
-  letter-spacing: -0.055em;
-  font-weight: 650;
-}
-.job-page h2 em,
-.completed-page h2 em {
-  font-style: normal;
-  color: var(--fg-brand);
-}
-.job-badges {
-  display: flex;
-  gap: 7px;
-  margin: 17px 0 20px;
-}
-.job-details {
-  margin: 0;
-  padding: 0;
-}
-.job-details > div {
-  display: grid;
-  grid-template-columns: 64px 1fr;
-  gap: 14px;
-  border-bottom: 1px solid var(--stroke-neutral-weak);
-  padding: 14px 0;
-  font-size: 14px;
-  line-height: 1.7;
-}
-.job-details dt {
-  color: var(--fg-neutral-muted);
-}
-.job-details dd {
-  margin: 0;
-  word-break: keep-all;
-}
-.page-mascot {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin: 10px auto 0;
-  gap: 5px;
-}
-.page-mascot img {
-  width: 142px;
-  height: 104px;
-  object-fit: contain;
-}
-.page-mascot > span {
+.current-organization div > span,
+.ready-document-heading div > span {
+  display: block;
   font-size: 12px;
-  color: var(--fg-brand);
-  padding: 9px 13px;
-  background: var(--gradient-ai-surface);
-  border: 1px solid var(--palette-green-100);
-  border-radius: 12px 12px 12px 0;
-  transform: rotate(3deg);
+  color: var(--fg-neutral-muted);
+  margin-top: 3px;
 }
-.page-note {
+.heading-context {
+  margin-left: auto;
+  font-size: 13px;
+  color: var(--fg-neutral-muted);
+}
+.writing-panels {
+  min-height: 0;
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(340px, 1fr);
+  gap: 20px;
+}
+.document-panel {
+  min-height: 0;
+  min-width: 0;
+  border: 1px solid var(--stroke-neutral-weak);
+  border-radius: 16px;
+  background: var(--bg-layer-default);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.document-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 28px;
+}
+.document-question {
+  font-size: 20px;
+  font-weight: 650;
+  line-height: 1.5;
+  letter-spacing: -0.02em;
+  margin: 24px 0 22px;
+}
+.question-tabs-shell {
+  display: grid;
+  grid-template-columns: minmax(0, max-content) 44px minmax(0, 1fr);
+  align-items: start;
+  min-width: 0;
+}
+.question-tabs.mds-tabs {
+  display: contents;
+}
+.question-tabs .mds-tabs__list {
+  grid-column: 1;
+  grid-row: 1;
+  min-width: 0;
+}
+.question-tabs .mds-tabs__panel:has(> .question-content) {
+  display: contents;
+}
+.question-content {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  min-width: 0;
+  padding-block: 0;
+}
+.add-question {
+  grid-column: 2;
+  grid-row: 1;
+  margin-top: 2px;
+}
+.custom-question {
+  margin: 24px 0 22px;
+}
+.document-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 18px;
   color: var(--fg-neutral-muted);
   font-size: 11px;
-  line-height: 1.7;
-  margin-top: 16px;
-  word-break: keep-all;
 }
-.page-actions {
-  display: flex;
-  flex: none;
-  align-items: center;
-  gap: 10px;
-  padding: 14px 28px 18px;
-  border-top: 1px solid var(--stroke-neutral-weak);
+.document-actions {
+  padding: 16px 24px;
+  flex: 0 0 auto;
   background: var(--bg-layer-default);
+  border-top: 1px solid var(--stroke-neutral-weak);
 }
-.page-actions > .mds-button[data-fluid] {
-  flex: 1;
-  width: auto;
+.document-actions p {
+  font-size: 11px;
+  line-height: 1.5;
+  margin-top: 7px;
+  color: var(--fg-neutral-muted);
 }
-.book-chat.mds-chat-panel {
+.letter-chat.mds-chat-panel {
   display: flex;
   min-height: 0;
-  border-radius: 0 0 15px 0;
+  border: 1px solid var(--stroke-neutral-weak);
+  border-radius: 16px;
+  overflow: hidden;
 }
 .chat-guide {
   display: flex;
   align-items: center;
-  gap: 9px;
+  gap: 10px;
+  min-width: 0;
 }
 .otter-avatar {
+  flex: 0 0 auto;
   width: 38px;
   height: 38px;
-  display: block;
   overflow: hidden;
-  border: 1px solid var(--palette-green-100);
   border-radius: 50%;
-  background: white;
+  background: var(--palette-green-50);
 }
 .otter-avatar img {
-  width: 70px;
-  height: 52px;
-  object-fit: cover;
-  object-position: top;
-  margin-left: -15px;
-  margin-top: -1px;
-}
-.chat-guide > div {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
 }
 .chat-guide strong {
-  font-size: 13px;
-  font-weight: 650;
+  display: block;
+  font-size: 14px;
 }
-.chat-guide > div > span {
-  font-size: 10px;
+.chat-guide div > span {
+  display: block;
+  font-size: 11px;
+  line-height: 1.5;
   color: var(--fg-neutral-muted);
+  margin-top: 4px;
 }
-.book-chat .mds-chat-tabs {
-  max-width: none;
+.chat-start {
+  margin-top: 18px;
 }
 .chat-next {
-  display: grid;
-  gap: 12px;
-  justify-items: start;
-  margin-top: 16px;
-}
-.chat-next .mds-chat-message {
-  max-width: 100%;
-}
-.document-page {
-  min-height: 100%;
+  margin-top: 18px;
   display: flex;
   flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
 }
-.document-question {
-  font-size: 20px;
+.is-guided {
+  --guide-hint-space: 72px;
+}
+.is-guided [data-guide-reading] {
+  position: relative;
+  background: var(--bg-layer-default);
+  overscroll-behavior-y: contain;
+  touch-action: pan-y pinch-zoom;
+  scroll-padding-block: 16px;
+}
+/* Seed Tabs' resting transform creates a stacking context below Driver's
+   overlay. This static guided panel must let the allowed reader rise above it. */
+.is-guided .letter-chat .mds-chat-content {
+  transform: none;
+}
+/* Driver owns the overlay and Tab loop. Keep native scrolling available on
+   the reading pane, while its editor and extra actions remain noninteractive. */
+.is-guided [data-guide-reading].driver-allowed-element * {
+  pointer-events: none !important;
+}
+.is-guided [data-guide-reading] .driver-active-element {
+  pointer-events: auto !important;
+}
+.is-guided [data-guide-reading] button:not(.driver-active-element) {
+  opacity: 0.45;
+}
+.is-guided .chat-start {
+  padding-top: var(--guide-hint-space);
+}
+.is-guided .mds-chat-proposal__version p {
+  max-height: none;
+  overflow: visible;
+}
+.is-guided .mds-chat-proposal__actions {
+  display: none;
+}
+.guided-chat-actions {
+  flex: none;
+  border-top: 1px solid var(--stroke-neutral-weak);
+  padding: var(--guide-hint-space) 20px 16px;
+  background: var(--bg-layer-default);
+}
+.guided-chat-actions .mds-button {
+  min-height: 44px;
+  padding-block: 10px;
+}
+.is-reviewing-proposal .mds-chat-compose {
+  display: none;
+}
+.is-guided .document-actions {
+  padding-top: var(--guide-hint-space);
+}
+.mobile-editor-tabs {
+  display: none;
+}
+.loading {
+  padding: 32px;
+  color: var(--fg-neutral-muted);
+  font-size: 14px;
+}
+.submission-workspace {
+  max-width: 1000px;
+}
+.submission-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 36px;
+}
+.submission-content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 60px;
+}
+.submission-mascot {
+  width: 120px;
+  height: 110px;
+  object-fit: contain;
+  border-radius: 50%;
+  margin-bottom: 12px;
+}
+.submission-guide h1 {
+  font-size: clamp(30px, 3.7vw, 44px);
+  line-height: 1.2;
   letter-spacing: -0.035em;
-  line-height: 1.5;
-  margin: 20px 0;
-  font-weight: 600;
 }
-.document-meta {
-  display: flex;
-  justify-content: space-between;
-  gap: 12px;
-  margin-top: 10px;
-  font-size: 10px;
+.submission-guide h1:focus {
+  outline: none;
+}
+.submission-lead {
+  font-size: 17px;
+  line-height: 1.65;
+  margin-top: 20px;
   color: var(--fg-neutral-muted);
 }
-.application-page h2 {
-  font-size: 28px;
-}
-.application-route {
+.submission-checks {
+  margin: 28px 0;
   display: flex;
-  align-items: center;
+  flex-direction: column;
   gap: 12px;
-  padding: 18px 0;
-  color: var(--fg-neutral-muted);
-  font-size: 12px;
 }
-.application-route > span {
+.submission-checks p {
   display: flex;
   align-items: center;
-  gap: 4px;
+  gap: 10px;
+  font-size: 13px;
 }
-.application-route .done,
-.application-route .current {
+.submission-checks svg {
   color: var(--fg-brand);
-  font-weight: 600;
+  flex: 0 0 auto;
 }
-.application-sheet {
+.submission-buttons {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 10px;
+}
+.submission-disclaimer {
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--fg-neutral-muted);
+  margin-top: 16px;
+}
+.ready-document {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 24px;
+  background: var(--bg-layer-default);
   border: 1px solid var(--stroke-neutral-weak);
-  border-radius: var(--radius-card);
-  padding: 20px;
+  border-radius: 16px;
 }
-.application-sheet-title {
+.ready-document-heading {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  margin-bottom: 20px;
-  font-size: 14px;
+  gap: 10px;
+  padding-bottom: 22px;
+  border-bottom: 1px solid var(--stroke-neutral-weak);
 }
-.application-sheet > .page-eyebrow {
+.ready-document-heading > :last-child {
+  margin-left: auto;
+}
+.ready-document-scroll {
+  overflow-y: auto;
+  max-height: 410px;
+  padding: 24px 0;
+}
+.ready-document-scroll h2 {
+  font-size: 16px;
   line-height: 1.6;
+  margin-bottom: 18px;
 }
-.application-text {
+.ready-document-scroll p {
   font-size: 14px;
-  line-height: 1.8;
+  line-height: 1.95;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
-.application-confirm {
-  margin-top: 16px;
-}
-.application-confirm > .page-note {
-  margin-bottom: 16px;
-}
-.application-confirm .mds-checkbox {
-  font-size: 12px;
-  line-height: 1.6;
-}
-.completed-page {
-  text-align: center;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  min-height: 100%;
-  justify-content: center;
-}
-.completion-mark {
-  width: 50px;
-  height: 50px;
-  display: grid;
-  place-items: center;
-  border-radius: 50%;
-  background: var(--palette-green-100);
-  color: var(--fg-brand);
-  margin: 6px 0 17px;
-}
-.completed-page h2 {
-  margin-top: 3px;
-}
-.completed-page > img {
-  width: 180px;
-  height: 130px;
-  object-fit: contain;
-  margin: 14px 0;
-}
-.receipt {
-  width: 100%;
-  border-top: 1px dashed var(--stroke-neutral-weak);
-  border-bottom: 1px dashed var(--stroke-neutral-weak);
-  display: grid;
-  gap: 7px;
-  padding: 16px 0;
-}
-.receipt strong {
-  font-size: 15px;
-}
-.receipt span {
-  font-size: 12px;
-  color: var(--fg-neutral-muted);
-}
-.book-footnote {
-  min-height: 35px;
-  flex: none;
-  border-top: 1px solid var(--stroke-neutral-weak);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 18px;
-  padding: 8px 22px;
-  color: var(--fg-neutral-muted);
-  font-size: 9px;
-  line-height: 1.5;
-}
-.book-footnote > span:last-child {
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
   white-space: nowrap;
-  letter-spacing: 0.08em;
+  border: 0;
 }
-.book-feedback {
-  overflow-wrap: anywhere;
-}
-@media (max-width: 1023px) {
+@media (max-width: 1000px) and (min-width: 768px) {
   .desk {
-    padding: 22px;
+    padding: 24px;
   }
-  .open-book {
-    width: calc(100vw - 82px);
-    height: calc(100dvh - 62px);
+  .kanban-board {
+    gap: 12px;
   }
-  .book-spread {
-    grid-template-columns: minmax(0, 1fr) minmax(310px, 1fr);
+  .kanban-column {
+    padding: 12px;
   }
-  .page-scroll {
-    padding: 25px 23px 17px;
+  .kanban-card {
+    height: 310px;
   }
-  .page-actions {
-    padding: 13px 20px 16px;
+  .column-cards {
+    min-height: 370px;
   }
-  .job-page h2 {
-    font-size: 28px;
+  .letter-workspace {
+    height: calc(100dvh - 48px);
   }
-  .job-details > div {
-    font-size: 13px;
-    gap: 10px;
-    grid-template-columns: 57px 1fr;
+  .writing-panels {
+    gap: 12px;
+    grid-template-columns: minmax(0, 1fr) minmax(320px, 1fr);
   }
-  .page-mascot img {
-    width: 113px;
+  .document-scroll {
+    padding: 20px;
   }
-  .page-mascot > span {
-    font-size: 11px;
-    padding: 8px;
-  }
-  .book-identity > strong {
-    font-size: 15px;
-  }
-  .book-topline {
-    padding-left: 22px;
-  }
-  .book-tabs {
-    right: -42px;
-    width: 42px;
-  }
-  .book-tabs .mds-button {
-    width: 42px;
+  .submission-content {
+    gap: 30px;
   }
 }
 @media (max-width: 767px) {
   .desk {
-    padding: 22px 0;
-    align-items: center;
+    padding: 20px 16px;
   }
-  .desk.is-reading {
-    padding: 10px 13px 18px;
-    align-items: flex-start;
+  .brand-logo {
+    width: 89px;
+    margin-bottom: 24px;
   }
-  .shelf-room {
-    padding: 12px 0 10px;
+  .job-browser h1 {
+    font-size: 35px;
   }
-  .shelf-brand {
-    width: 93px;
-    margin-bottom: 34px;
-  }
-  .shelf-kicker {
-    font-size: 11px;
-  }
-  .shelf-room h1 {
-    font-size: 38px;
-  }
-  .small-break {
-    display: block;
-  }
-  .book-shelf {
-    margin-top: 21px;
-  }
-  .shelf-viewport {
-    height: 334px;
-  }
-  .shelf-slide {
-    flex-basis: 107px;
-    height: 265px;
-  }
-  .job-book {
-    width: 208px;
-    height: 265px;
-    margin-left: -104px;
-  }
-  .book-cover {
-    padding: 21px 17px 15px 23px;
-  }
-  .cover-title {
-    font-size: 23px;
-  }
-  .cover-overline {
-    font-size: 9px;
-    margin-bottom: 12px;
-  }
-  .cover-role {
-    font-size: 11px;
-  }
-  .organization-sticker {
-    width: 126px;
-    height: 114px;
-    margin-top: 15px;
-  }
-  .cover-bottom {
-    font-size: 9px;
-  }
-  .shelf-hint {
+  .browse-description {
+    font-size: 12px;
     margin-top: 14px;
   }
-  .open-book {
-    width: 100%;
-    min-height: 440px;
-    height: calc(100dvh - 34px);
-    padding-left: 8px;
-    border-radius: 10px 15px 15px 10px;
-    box-shadow:
-      0 10px 30px #03302412,
-      0 5px 0 -1px var(--palette-green-100),
-      0 6px 0 var(--palette-green-300);
+  .card-carousel {
+    --card-width: 224px;
+    --card-fan-gap: 24px;
+    margin-top: 36px;
   }
-  .book-binding {
-    width: 9px;
-    border-radius: 9px 0 0 9px;
+  .browser-slide {
+    flex-basis: 96px;
+    height: 320px;
   }
-  .book-binding::after {
-    left: 4px;
+  .card-viewport {
+    height: 380px;
   }
-  .book-topline {
-    min-height: 61px;
-    padding: 8px 9px 8px 15px;
-    gap: 6px;
+  .workspace-heading {
+    align-items: flex-start;
+    gap: 12px;
+    padding-bottom: 22px;
   }
-  .book-identity {
+  .workspace-heading h1 {
+    font-size: 22px;
+    max-width: 220px;
+  }
+  .workspace-heading p {
+    font-size: 12px;
+    margin-top: 8px;
+  }
+  .workspace-heading > button {
+    flex: 0 0 auto;
+  }
+  .kanban-board {
+    display: flex;
+    gap: 16px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding-bottom: 10px;
+  }
+  .kanban-column {
+    flex: 0 0 100%;
+    scroll-snap-align: center;
+  }
+  .column-cards {
+    min-height: 390px;
+    max-height: calc(100dvh - 250px);
+  }
+  .kanban-card {
+    height: 336px;
+  }
+  .letter-workspace {
+    height: calc(100dvh - 40px);
+    min-height: 420px;
+  }
+  .letter-heading {
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .current-organization {
     gap: 8px;
   }
-  .book-organization-logo {
-    width: 28px;
-    height: 28px;
-  }
-  .book-identity > strong {
+  .current-organization strong {
     font-size: 14px;
   }
-  .book-identity > .mds-badge {
-    font-size: 10px;
-  }
-  .book-id {
-    display: none;
-  }
-  .book-tabs {
-    position: static;
-    width: auto;
-    flex-direction: row;
-    padding: 0 10px 9px;
-    gap: 6px;
-    border-bottom: 1px solid var(--stroke-neutral-weak);
-  }
-  .book-tabs .mds-button {
-    writing-mode: horizontal-tb;
-    min-height: 38px;
-    height: auto;
-    flex: 1;
-    width: auto;
-    padding-left: 7px;
-    padding-right: 7px;
-    border-radius: var(--radius-control);
-  }
-  .book-tabs .mds-button-content {
-    flex-direction: row;
-    gap: 4px;
-  }
-  .book-tabs .mds-button-label {
-    letter-spacing: 0;
+  .current-organization div > span {
     font-size: 11px;
   }
-  .book-tabs .chat-page-tab {
-    display: inline-flex;
+  .current-organization .mini-logo {
+    width: 34px;
+    height: 34px;
   }
-  .book-spread {
+  .heading-context {
+    display: none;
+  }
+  .mobile-editor-tabs {
+    display: flex;
+    gap: 8px;
+    padding-bottom: 12px;
+  }
+  .mobile-editor-tabs button {
+    flex: 1;
+  }
+  .writing-panels {
+    display: flex;
+    flex-direction: column;
+  }
+  .writing-panels > * {
+    flex: 1;
+  }
+  .show-chat .document-panel,
+  .show-document .letter-chat {
+    display: none;
+  }
+  .show-document .document-panel {
     display: flex;
   }
-  .left-page,
-  .book-chat {
-    width: 100%;
-  }
-  .leaf-chat .left-page {
-    display: none;
-  }
-  .leaf-page .book-chat {
-    display: none;
-  }
-  .book-chat {
-    border-left: 0;
-    border-radius: 0;
-  }
-  .page-scroll {
-    padding: 22px 20px 15px;
-  }
-  .job-page h2 {
-    font-size: 30px;
-  }
-  .job-details > div {
-    font-size: 14px;
-    padding: 12px 0;
-    grid-template-columns: 59px 1fr;
-  }
-  .page-mascot {
-    margin-top: 12px;
-  }
-  .page-mascot img {
-    width: 115px;
-    height: 86px;
-  }
-  .page-note {
-    font-size: 10px;
-    margin-top: 14px;
-  }
-  .page-actions {
-    padding: 12px 15px 14px;
-  }
-  .page-actions > .mds-button {
-    min-height: 44px;
-  }
-  .book-footnote {
-    padding: 7px 12px;
-    gap: 10px;
-    min-height: 32px;
-    font-size: 8px;
-  }
-  .book-footnote > span:last-child {
-    font-size: 7px;
+  .document-scroll {
+    padding: 20px;
   }
   .document-question {
     font-size: 18px;
-    margin: 18px 0;
+    margin-top: 20px;
   }
-  .document-meta {
-    font-size: 9px;
+  .document-actions {
+    padding: 12px 16px;
   }
-  .application-page h2 {
-    font-size: 25px;
-  }
-  .application-sheet {
-    padding: 17px;
-  }
-  .application-text {
-    font-size: 14px;
-  }
-  .application-sheet-title {
-    font-size: 13px;
-  }
-  .application-confirm .mds-checkbox {
+  .workspace-note {
     font-size: 11px;
+    padding-top: 12px;
   }
-  .completed-page h2 {
-    font-size: 32px;
+  .submission-nav {
+    margin-bottom: 20px;
   }
-  .completed-page > img {
-    width: 165px;
-    height: 118px;
+  .submission-content {
+    grid-template-columns: 1fr;
+    gap: 28px;
   }
-  .chat-guide strong {
-    font-size: 12px;
+  .submission-guide {
+    text-align: center;
   }
-  .book-chat .mds-chat-thread {
-    overscroll-behavior: contain;
+  .submission-mascot {
+    width: 100px;
+    height: 90px;
+    margin-bottom: 8px;
+  }
+  .submission-guide h1 {
+    font-size: 34px;
+  }
+  .submission-lead {
+    font-size: 15px;
+    margin-top: 14px;
+  }
+  .submission-checks {
+    width: fit-content;
+    text-align: left;
+    margin: 20px auto;
+  }
+  .ready-document {
+    padding: 20px;
+  }
+  .ready-document-scroll {
+    max-height: 320px;
   }
 }
-@media (max-width: 360px) {
-  .shelf-room h1 {
-    font-size: 35px;
+@media (max-width: 359px) {
+  .card-carousel {
+    --card-fan-gap: -16px;
   }
-  .shelf-brand {
-    margin-bottom: 24px;
+  .job-browser h1 {
+    font-size: 30px;
   }
-  .desk.is-reading {
-    padding-left: 8px;
-    padding-right: 8px;
+  .browser-slide {
+    flex-basis: 96px;
   }
-  .book-identity {
-    gap: 5px;
+  .workspace-heading {
+    flex-direction: column;
+    gap: 8px;
   }
-  .book-identity > strong {
-    font-size: 13px;
+  .workspace-heading h1 {
+    max-width: none;
   }
-  .book-tabs {
-    padding-left: 7px;
-    padding-right: 7px;
+  .column-cards {
+    min-height: 380px;
+  }
+  .letter-heading {
     gap: 4px;
   }
-  .book-tabs .mds-icon {
+  .current-organization .mini-logo {
     display: none;
   }
-  .book-tabs .mds-button {
-    padding-left: 7px;
-    padding-right: 7px;
+  .document-meta {
+    font-size: 10px;
   }
-  .page-scroll {
-    padding-left: 16px;
-    padding-right: 16px;
-  }
-  .page-actions {
-    padding-left: 13px;
-    padding-right: 13px;
-  }
-  .page-actions > .mds-button {
-    font-size: 13px;
+  .chat-guide div > span {
+    max-width: 160px;
   }
 }
-@media (max-height: 620px) and (min-width: 768px) {
-  .open-book {
-    height: calc(100dvh - 40px);
-    min-height: 340px;
-  }
+@media (max-height: 650px) and (min-width: 768px) {
   .desk {
-    padding-top: 12px;
-    padding-bottom: 24px;
+    padding: 16px 24px;
   }
-  .shelf-brand {
-    margin-bottom: 18px;
+  .job-browser {
+    padding: 0;
   }
-  .shelf-room h1 {
-    font-size: 36px;
+  .brand-logo {
+    margin-bottom: 14px;
+    width: 82px;
   }
-  .shelf-viewport {
-    height: 310px;
+  .job-browser h1 {
+    font-size: 30px;
   }
-  .book-tabs {
-    top: 75px;
-    gap: 6px;
+  .browse-description {
+    margin-top: 8px;
   }
-  .book-tabs .mds-button {
-    min-height: 72px;
-    height: 72px;
+  .card-carousel {
+    --card-width: 244px;
+    --card-fan-gap: 56px;
+    margin-top: 26px;
+  }
+  .card-viewport {
+    height: 350px;
+  }
+  .browser-slide {
+    height: 294px;
+    flex-basis: 136px;
+  }
+  .browse-footer {
+    min-height: 28px;
+  }
+  .workspace-heading {
+    padding-bottom: 18px;
+  }
+  .column-cards {
+    min-height: 260px;
+    max-height: calc(100dvh - 200px);
+  }
+  .letter-workspace {
+    height: calc(100dvh - 32px);
+    min-height: 300px;
+  }
+  .letter-heading {
+    margin-bottom: 12px;
+  }
+  .submission-mascot {
+    width: 80px;
+    height: 65px;
+  }
+  .submission-nav {
+    margin-bottom: 20px;
+  }
+  .submission-guide h1 {
+    font-size: 32px;
+  }
+  .submission-checks {
+    margin: 20px 0;
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -998,7 +976,161 @@ button svg {
   *::before,
   *::after {
     scroll-behavior: auto !important;
-    animation-duration: 0s !important;
     transition-duration: 0s !important;
+    animation-duration: 0s !important;
+  }
+}
+
+.closing-workspace {
+  width: min(1180px, 100%);
+  display: grid;
+  grid-template-columns: minmax(350px, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 32px;
+}
+.closing-copy {
+  position: relative;
+  z-index: 1;
+}
+.closing-copy h1 {
+  font-size: clamp(30px, 3.8vw, 54px);
+  line-height: 1.25;
+  letter-spacing: -0.035em;
+  font-weight: 750;
+  word-break: keep-all;
+}
+.closing-copy h1 em {
+  color: var(--fg-brand);
+  font-style: normal;
+}
+.closing-invitation {
+  margin-top: 22px;
+}
+.is-delivering .closing-invitation {
+  visibility: hidden;
+}
+.closing-invitation p {
+  color: var(--fg-neutral-muted);
+  font-size: 16px;
+  line-height: 1.6;
+  word-break: keep-all;
+}
+.closing-cta {
+  margin-top: 30px;
+  min-width: 230px;
+}
+.closing-cta .mds-button-label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+}
+.closing-art {
+  min-width: 0;
+  display: grid;
+  align-items: center;
+}
+.closing-delivery,
+.closing-welcome {
+  grid-area: 1 / 1;
+}
+.closing-welcome {
+  margin: 0;
+  text-align: center;
+  pointer-events: none;
+}
+.closing-welcome img {
+  display: block;
+  width: min(100%, 520px);
+  height: auto;
+  max-height: 60dvh;
+  object-fit: contain;
+  margin-inline: auto;
+}
+.closing-welcome figcaption {
+  margin-top: 6px;
+  color: var(--fg-neutral-muted);
+  font-size: 14px;
+  line-height: 1.5;
+  word-break: keep-all;
+}
+.paper-delivery {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  font-family: var(--font-family-ui);
+}
+.delivery-paper .job-card-shell {
+  width: 250px;
+  height: 350px;
+  transform: scale(0.8);
+  transform-origin: top left;
+}
+.delivery-paper .opportunity-card {
+  height: 100%;
+}
+@media (max-width: 767px) {
+  .closing-workspace {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    text-align: center;
+  }
+  .closing-art {
+    grid-row: 1;
+  }
+  .paper-delivery {
+    height: min(32dvh, 260px);
+    width: 100%;
+  }
+  .closing-welcome img {
+    width: min(100%, 340px);
+    max-height: 39dvh;
+  }
+  .closing-welcome figcaption {
+    font-size: 12px;
+  }
+  .closing-copy h1 {
+    font-size: clamp(27px, 7.5vw, 38px);
+  }
+  .closing-invitation {
+    margin-top: 14px;
+  }
+  .closing-invitation p {
+    font-size: 14px;
+  }
+  .closing-cta {
+    margin-top: 22px;
+    min-width: 250px;
+  }
+}
+@media (max-width: 767px) and (max-height: 650px) {
+  .job-browser h1 {
+    font-size: 27px;
+  }
+  .job-browser .brand-logo {
+    width: 74px;
+    margin-bottom: 12px;
+  }
+  .card-carousel {
+    margin-top: 24px;
+  }
+  .card-viewport {
+    height: 340px;
+  }
+  .browser-slide {
+    height: 282px;
+  }
+  .closing-workspace {
+    gap: 18px;
+  }
+  .closing-welcome img {
+    max-height: 35dvh;
+  }
+  .closing-copy h1 {
+    font-size: 27px;
+  }
+  .closing-cta {
+    margin-top: 18px;
   }
 }
